@@ -5,7 +5,11 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(truespan_core src/TimeInterval.cpp)
+add_library(truespan_core
+  src/TimeInterval.cpp
+  src/Checklist.cpp
+  src/WorkBlock.cpp
+)
 target_include_directories(truespan_core PUBLIC include)
 if(MSVC)
   target_compile_options(truespan_core PRIVATE /W4)
@@ -17,3 +21,11 @@ enable_testing()
 add_executable(test_time_interval tests/test_time_interval.cpp)
 target_link_libraries(test_time_interval PRIVATE truespan_core)
 add_test(NAME time_interval COMMAND test_time_interval)
+
+add_executable(test_checklist tests/test_checklist.cpp)
+target_link_libraries(test_checklist PRIVATE truespan_core)
+add_test(NAME checklist COMMAND test_checklist)
+
+add_executable(test_work_block tests/test_work_block.cpp)
+target_link_libraries(test_work_block PRIVATE truespan_core)
+add_test(NAME work_block COMMAND test_work_block)
