@@ -9,6 +9,7 @@ add_library(truespan_core
   src/TimeInterval.cpp
   src/Checklist.cpp
   src/WorkBlock.cpp
+  src/Calendar.cpp
 )
 target_include_directories(truespan_core PUBLIC include)
 if(MSVC)
@@ -29,3 +30,7 @@ add_test(NAME checklist COMMAND test_checklist)
 add_executable(test_work_block tests/test_work_block.cpp)
 target_link_libraries(test_work_block PRIVATE truespan_core)
 add_test(NAME work_block COMMAND test_work_block)
+
+add_executable(test_calendar tests/test_calendar.cpp)
+target_link_libraries(test_calendar PRIVATE truespan_core)
+add_test(NAME calendar COMMAND test_calendar)
