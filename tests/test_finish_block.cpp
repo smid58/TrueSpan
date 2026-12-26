@@ -33,10 +33,12 @@ int main() {
     assert(call.activeInterval().start() == at(10));
     assert(call.activeInterval().end() == at(10, 10));
 
-    // The finish must be after the start and not after the planned end
+    // The finish must be after the start
     assert(rejectsFinish(call, at(9, 59)));
     assert(rejectsFinish(call, at(10)));
-    assert(rejectsFinish(call, at(10, 11)));
+    WorkBlock late = call;
+    late.finish(at(10, 25));
+    assert(late.activeInterval().end() == at(10, 25));
     assert(!rejectsFinish(call, at(10, 10)));
 
     // Finishing early shortens the active time, the plan stays the same
