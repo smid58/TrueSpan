@@ -14,4 +14,10 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
+## Spustenie
+
+```sh
+./build/truespan
+```
+
 Zadania sú v priečinku `docs/`.
