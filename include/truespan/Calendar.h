@@ -29,6 +29,7 @@ class Calendar
         std::vector<BlockId> idsByStart() const;
         std::vector<BlockId> unfinishedAt(TimePoint now) const;
 
+        std::chrono::seconds effectiveTimeOf(const BlockId &id, std::vector<TimeInterval> interruptions) const;
 
     private:
 

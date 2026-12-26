@@ -10,6 +10,7 @@ add_library(truespan_core
   src/Checklist.cpp
   src/WorkBlock.cpp
   src/Calendar.cpp
+  src/EffectiveTime.cpp
 )
 target_include_directories(truespan_core PUBLIC include)
 if(MSVC)
@@ -34,3 +35,15 @@ add_test(NAME work_block COMMAND test_work_block)
 add_executable(test_calendar tests/test_calendar.cpp)
 target_link_libraries(test_calendar PRIVATE truespan_core)
 add_test(NAME calendar COMMAND test_calendar)
+
+add_executable(test_effective_time tests/test_effective_time.cpp)
+target_link_libraries(test_effective_time PRIVATE truespan_core)
+add_test(NAME effective_time COMMAND test_effective_time)
+
+add_executable(test_finish_block tests/test_finish_block.cpp)
+target_link_libraries(test_finish_block PRIVATE truespan_core)
+add_test(NAME finish_block COMMAND test_finish_block)
+
+add_executable(test_calendar_time tests/test_calendar_time.cpp)
+target_link_libraries(test_calendar_time PRIVATE truespan_core)
+add_test(NAME calendar_time COMMAND test_calendar_time)

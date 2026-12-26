@@ -24,6 +24,20 @@ namespace truespan
         return m_Interval.overlaps(other.m_Interval);
     }
 
-    void WorkBlock::moveTo(TimeInterval interval) {m_Interval = interval;}
+    void WorkBlock::moveTo(TimeInterval interval) {m_Interval = interval;  m_FinishedAt.reset();}
+
+    void WorkBlock::finish(TimePoint when)
+    {
+        if (when <= m_Interval.start()) {throw std::invalid_argument("cant end task before start");}
+        m_FinishedAt = when;
+    }
+
+    bool WorkBlock::isFinished() const {return m_FinishedAt.has_value();}
+
+    TimeInterval WorkBlock::activeInterval() const
+    {
+        if (!isFinished()) {return m_Interval;}
+        return TimeInterval(m_Interval.start(), *m_FinishedAt);
+    }
 
 }

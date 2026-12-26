@@ -1,4 +1,5 @@
 #include "truespan/Calendar.h"
+#include "truespan/EffectiveTime.h"
 
 #include <algorithm>
 #include <stdexcept>
@@ -79,6 +80,25 @@ namespace truespan
         }
 
         return unfinished;
+    }
+
+    std::chrono::seconds Calendar::effectiveTimeOf(const BlockId &id, std::vector<TimeInterval> interruptions) const
+    {
+        const TimeInterval mine = m_calendar.at(id).activeInterval();
+
+        for (const auto &[otherId, other] : m_calendar)
+        {
+            if (otherId == id) {continue;}
+
+            const TimeInterval theirs = other.activeInterval();
+
+            bool startsLater = mine.start() < theirs.start();
+            bool sameStartButNewer = mine.start() == theirs.start() && id < otherId;
+            
+            if (startsLater || sameStartButNewer) {interruptions.push_back(theirs);}
+        }
+
+        return effectiveTime(mine, interruptions);
     }
 
 }

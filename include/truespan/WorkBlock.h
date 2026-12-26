@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <optional>
 
 #include "truespan/TimeInterval.h"
 #include "truespan/Checklist.h"
@@ -24,10 +25,16 @@ class WorkBlock
 
         void moveTo(TimeInterval interval);
 
+        void finish(TimePoint when);
+        bool isFinished() const;
+
+        TimeInterval activeInterval() const;
+
     private:
         std::string m_Title;
         TimeInterval m_Interval;
         Checklist m_Checklist;
+        std::optional<TimePoint> m_FinishedAt;
 
 };
 
