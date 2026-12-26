@@ -26,7 +26,10 @@ namespace truespan
 
         if (now == m_calendar.at(*m_CurrentId).interval().start()) {return std::chrono::seconds(0);}
 
-        return effectiveTime({m_calendar.at(*m_CurrentId).interval().start(), now}, m_Interruptions);
+        std::vector<TimeInterval> interruptions = m_Interruptions;
+        if (isPaused() && *m_PausedAt < now) {interruptions.push_back({*m_PausedAt, now});}
+
+        return effectiveTime({m_calendar.at(*m_CurrentId).interval().start(), now}, interruptions);
     }
 
     std::chrono::seconds FocusSession::finish(TimePoint now)
@@ -35,6 +38,8 @@ namespace truespan
 
         const BlockId id = *m_CurrentId;
         m_calendar.at(id).finish(now);
+
+        if (isPaused()) {resume(now);}
 
         m_CurrentId.reset();
 
@@ -54,5 +59,24 @@ namespace truespan
         
         return total;
     }
+
+    void FocusSession::pause(TimePoint now)
+    {
+        if (!isRunning()) {throw std::logic_error("no process running");}
+        if (isPaused()) {throw std::logic_error("already paused");}
+
+        m_PausedAt = now;
+    }
+
+    void FocusSession::resume(TimePoint now)
+    {
+        if (!isRunning()) {throw std::logic_error("no process running");}
+        if (!isPaused()) {throw std::logic_error("already not paused");}
+
+        if (*m_PausedAt < now) {m_Interruptions.push_back({*m_PausedAt, now});}
+        m_PausedAt.reset();
+    }
+
+    bool FocusSession::isPaused() const {return m_PausedAt.has_value();}
 
 }

@@ -25,11 +25,16 @@ class FocusSession
         const Calendar& calendar() const;
         std::chrono::seconds totalEffectiveTime() const;
 
+        void pause(TimePoint now);
+        void resume(TimePoint now);
+        bool isPaused() const;
+
     private:
 
         Calendar m_calendar;
         std::optional<BlockId> m_CurrentId;
         std::vector<TimeInterval> m_Interruptions;
+        std::optional<TimePoint> m_PausedAt;
 
 };
 
