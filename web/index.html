@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<meta charset="utf-8">
+    
+<meta name="viewport" content="width=device-width, initial-scale=1">
+    
+<title>TrueSpan</title>
+    
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<main>
+        
+<!-- 1. obrazovka: formulár, vidno ho hneď po otvorení -->
+        
+<form id="start-form">
+            
+<h1>What do I want to work on?</h1>
+            
+<!-- for="title" spája popis s poľom, ktoré má id="title" -->
+            
+<label for="title">Task</label>
+            
+<input id="title" type="text" required>
+            
+<!-- type="number" pustí len čísla, min="1" zakáže nulu a záporné -->
+            
+<label for="minutes">Minutes</label>
+            
+<input id="minutes" type="number" min="1" required>
+            
+<!-- tlačidlo vo formulári ho automaticky odošle -->
+            
+<button>Start</button>
+        
+</form>
+        
+<!-- 2. obrazovka: bežiaci blok, hidden ju zatiaľ skrýva -->
+        
+<section id="running" hidden>
+            
+<!-- prázdne, text sem vloží app.js -->
+            
+<h2 id="running-title"></h2>
+            
+<p id="running-minutes"></p>
+            
+<!-- type="button" znamená, že nič neodosiela -->
+            
+<button id="finish" type="button">Finish</button>
+        
+</section>
+    
+</main>
+    
+<script src="app.js"></script>
+</body>
+</html>
