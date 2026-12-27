@@ -1,61 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    
-<meta charset="utf-8">
-    
-<meta name="viewport" content="width=device-width, initial-scale=1">
-    
-<title>TrueSpan</title>
-    
-<link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#6a2ff0">
+    <title>TrueSpan</title>
+    <link rel="icon" href="logo.svg">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-<main>
-        
-<!-- 1. obrazovka: formulár, vidno ho hneď po otvorení -->
-        
-<form id="start-form">
-            
-<h1>What do I want to work on?</h1>
-            
-<!-- for="title" spája popis s poľom, ktoré má id="title" -->
-            
-<label for="title">Task</label>
-            
-<input id="title" type="text" required>
-            
-<!-- type="number" pustí len čísla, min="1" zakáže nulu a záporné -->
-            
-<label for="minutes">Minutes</label>
-            
-<input id="minutes" type="number" min="1" required>
-            
-<!-- tlačidlo vo formulári ho automaticky odošle -->
-            
-<button>Start</button>
-        
-</form>
-        
-<!-- 2. obrazovka: bežiaci blok, hidden ju zatiaľ skrýva -->
-        
-<section id="running" hidden>
-            
-<!-- prázdne, text sem vloží app.js -->
-            
-<h2 id="running-title"></h2>
-            
-<p id="running-minutes"></p>
-            
-<!-- type="button" znamená, že nič neodosiela -->
-            
-<button id="finish" type="button">Finish</button>
-        
-</section>
-    
-</main>
-    
-<script src="app.js"></script>
+
+    <!-- horná lišta: názov vľavo, logo vpravo -->
+    <header>
+        <span>TrueSpan</span>
+        <img src="logo.svg" alt="">
+    </header>
+
+    <main>
+
+        <!-- 1. obrazovka: formulár, vidno ho hneď po otvorení -->
+        <form id="start-form">
+            <h1>What do I want to work on?</h1>
+
+            <!-- karta: biela plocha s poľami -->
+            <div class="card">
+                <!-- for="title" spája popis s poľom, ktoré má id="title" -->
+                <label for="title">Task</label>
+                <input id="title" type="text" placeholder="Linear algebra" autocomplete="off" required>
+
+                <!-- type="number" pustí len čísla, min="1" zakáže nulu a záporné -->
+                <label for="minutes">Minutes</label>
+                <input id="minutes" type="number" inputmode="numeric" min="1" placeholder="25" required>
+
+                <!-- tlačidlo vo formulári ho automaticky odošle -->
+                <button>Start</button>
+            </div>
+        </form>
+
+        <!-- 2. obrazovka: bežiaci blok, hidden ju zatiaľ skrýva -->
+        <section id="running" hidden>
+            <p>Working on</p>
+            <!-- prázdne, text sem vloží app.js -->
+            <h2 id="running-title"></h2>
+
+            <div class="card">
+                <p id="running-minutes"></p>
+
+                <!-- type="button" znamená, že nič neodosiela -->
+                <button id="finish" type="button">Finish</button>
+            </div>
+        </section>
+
+    </main>
+    <script src="app.js"></script>
 </body>
 </html>

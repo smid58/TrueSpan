@@ -1,0 +1,144 @@
+/* Farby na jednom mieste. Použiješ ich cez var(--purple). */
+:root {
+    --purple: #6a2ff0;
+    --ink: #17121f;          /* skoro čierna */
+    --soft: #f1ecfd;         /* svetlofialové polia */
+    --muted: #665c78;        /* menej dôležitý text */
+}
+
+[hidden] {
+    display: none !important;      /* skryté ostane skryté */
+}
+
+* {
+    box-sizing: border-box;        /* šírka prvku zahŕňa aj okraje */
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;            /* aspoň celá výška displeja */
+    background: var(--purple);
+    color: white;
+    font-family: ui-rounded, system-ui, sans-serif;   /* na iPhone zaoblené písmo */
+}
+
+header, main {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- horná lišta --- */
+
+header {
+    display: flex;                       /* prvky vedľa seba */
+    justify-content: space-between;      /* jeden vľavo, druhý vpravo */
+    align-items: center;
+    padding-top: calc(16px + env(safe-area-inset-top));   /* miesto pre výrez iPhonu */
+    font-size: 20px;
+    font-weight: 800;
+}
+
+header img {
+    width: 88px;
+    height: 88px;
+}
+
+/* --- texty --- */
+
+h1, h2 {
+    margin: 28px 0 24px;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;             /* dlhý názov sa zalomí */
+}
+
+#running > p {
+    margin: 28px 0 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#running h2 {
+    margin-top: 6px;
+}
+
+/* --- biela karta --- */
+
+.card {
+    display: grid;                       /* prvky pod sebou */
+    gap: 8px;
+    padding: 24px 20px 20px;
+    border-radius: 32px;
+    background: white;
+    color: var(--ink);
+}
+
+label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+input, button {
+    width: 100%;
+    min-height: 56px;                    /* pohodlné pre prst */
+    border: none;
+    font: inherit;
+    font-size: 18px;                     /* pod 16px by iPhone stránku priblížil */
+    font-weight: 600;
+}
+
+input {
+    margin-bottom: 12px;
+    padding: 0 18px;
+    border-radius: 18px;
+    background: var(--soft);
+    color: var(--ink);
+}
+
+input::placeholder {
+    color: #766b8a;
+    font-weight: 500;
+}
+
+/* minúty veľké ako suma v platobnej aplikácii */
+#minutes {
+    height: 112px;
+    font-size: 64px;
+    font-weight: 800;
+    text-align: center;
+    appearance: textfield;               /* bez malých šípok */
+}
+
+#running-minutes {
+    margin: 12px 0 20px;
+    font-size: 32px;
+    font-weight: 800;
+    text-align: center;
+}
+
+button {
+    border-radius: 999px;                /* celé zaoblené */
+    background: var(--ink);
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.97);              /* pri stlačení sa trochu zmenší */
+}
+
+/* zvýraznenie prvku, ktorý je práve vybraný */
+input:focus-visible {
+    outline: 3px solid var(--purple);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+}
