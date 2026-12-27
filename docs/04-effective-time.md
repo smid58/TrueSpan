@@ -20,7 +20,7 @@ spojené:       |======|   |===|
 
 Rozšír `WorkBlock`:
 
-- `finish(when)` si zapamätá, kedy si blok naozaj skončil. Čas musí byť po začiatku a najneskôr v plánovanom konci, inak vyhodí `std::invalid_argument`.
+- `finish(when)` si zapamätá, kedy si blok naozaj skončil. Čas musí byť po začiatku, inak vyhodí `std::invalid_argument`. Môže byť aj po plánovanom konci, lebo blok sa dá pretiahnuť.
 - `isFinished()` povie, či bol blok ukončený.
 - `activeInterval()` vráti čas od začiatku po ukončenie. Ak blok ukončený nebol, vráti celý plánovaný čas.
 - `interval()` ostáva plánom a nemení sa.

@@ -11,6 +11,7 @@ add_library(truespan_core
   src/WorkBlock.cpp
   src/Calendar.cpp
   src/EffectiveTime.cpp
+  src/FocusSession.cpp
 )
 target_include_directories(truespan_core PUBLIC include)
 if(MSVC)
@@ -47,3 +48,14 @@ add_test(NAME finish_block COMMAND test_finish_block)
 add_executable(test_calendar_time tests/test_calendar_time.cpp)
 target_link_libraries(test_calendar_time PRIVATE truespan_core)
 add_test(NAME calendar_time COMMAND test_calendar_time)
+
+add_executable(test_focus_session tests/test_focus_session.cpp)
+target_link_libraries(test_focus_session PRIVATE truespan_core)
+add_test(NAME focus_session COMMAND test_focus_session)
+
+add_executable(test_pauses tests/test_pauses.cpp)
+target_link_libraries(test_pauses PRIVATE truespan_core)
+add_test(NAME pauses COMMAND test_pauses)
+
+add_executable(truespan app/main.cpp)
+target_link_libraries(truespan PRIVATE truespan_core)
