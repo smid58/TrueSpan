@@ -63,6 +63,14 @@ add_executable(test_pauses tests/test_pauses.cpp)
 target_link_libraries(test_pauses PRIVATE truespan_core)
 add_test(NAME pauses COMMAND test_pauses)
 
+add_executable(test_save tests/test_save.cpp)
+target_link_libraries(test_save PRIVATE truespan_core)
+add_test(NAME save COMMAND test_save)
+
+add_executable(test_load tests/test_load.cpp)
+target_link_libraries(test_load PRIVATE truespan_core)
+add_test(NAME load COMMAND test_load)
+
 add_executable(truespan app/main.cpp)
 target_link_libraries(truespan PRIVATE truespan_core)
 
