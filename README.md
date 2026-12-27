@@ -20,9 +20,11 @@ ctest --test-dir build --output-on-failure
 ./build/truespan
 ```
 
-Webová verzia:
+Webová verzia, potrebuje [Emscripten](docs/07-web-core.md):
 
 ```sh
+emcmake cmake -S . -B build-web
+cmake --build build-web --target truespan_web
 python3 -m http.server 8000 -d web
 ```
 
