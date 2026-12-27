@@ -15,19 +15,21 @@ TimePoint currentTime()
     return std::chrono::floor<std::chrono::seconds>(std::chrono::system_clock::now());
 }
 
+std::optional<int> toNumber(const std::string &text)
+{
+    try {return std::stoi(text);}
+    catch (const std::exception &e) {return std::nullopt;}
+}
+
 std::optional<int> readMinutes()
 {
     std::string line;
 
     while (std::cout << "For how many minutes?\n" && std::getline(std::cin, line))
     {
-        try
-        {
-            int minutes = std::stoi(line);
-            if (minutes > 0) {return minutes;}
-        }
+        std::optional<int> minutes = toNumber(line);
 
-        catch (const std::exception &) {}
+        if (minutes.has_value() && *minutes > 0) {return *minutes;}
 
         std::cout << "Please enter a positive number\n";
     }
@@ -35,19 +37,9 @@ std::optional<int> readMinutes()
     return std::nullopt;
 }
 
-int main()
+void runBlock(FocusSession &session)
 {
-    FocusSession session;
-    std::string title;
     std::string line;
-
-    std::cout << "What do I want to work on?\n> ";
-    std::getline(std::cin, title);
-
-    std::optional<int> minutes = readMinutes();
-    if (!minutes.has_value()) {return EXIT_FAILURE;}
-
-    session.start(title, std::chrono::minutes(*minutes), currentTime());
 
     while (session.isRunning() && std::cout << "> " && std::getline(std::cin, line))
     {
@@ -80,21 +72,28 @@ int main()
             else if (command == "add")
             {
                 session.current().checklist().add(rest);
-                std::cout << "Sucessfully added " << rest << "\n";
+                std::cout << "Successfully added " << rest << "\n";
             }
 
             else if (command == "done")
             {
-                session.current().checklist().setDone(std::stoi(rest) - 1, true);
-                if (session.current().checklist().isComplete()) {std::cout << "All tasks done, type finish to end the block\n";}
+                std::optional<int> number = toNumber(rest);
+
+                if (!number.has_value()) {std::cout << "Please enter the number of a task, for example: done 1\n";}
+
+                else 
+                {
+                    session.current().checklist().setDone(*number - 1, true);
+                    if (session.current().checklist().isComplete()) {std::cout << "All tasks done, type finish to end the block\n";}
+                }
             }
 
             else if (command == "status")
             {
+                int number = 1;
+
                 for (const auto &task : session.current().checklist().items())
                 {
-                    int number = 1;
-
                     std::cout << number << ". ";
 
                     if (task.done) {std::cout << "✅ ";}
@@ -119,6 +118,24 @@ int main()
             std::cout << e.what() << "\n";
         }
     }
+}
+
+int main()
+{
+    FocusSession session;
+    std::string title;
+
+    while (std::cout << "What do I want to work on?\n> " && std::getline(std::cin, title) && !title.empty())
+    {
+        std::optional<int> minutes = readMinutes();
+        if (!minutes.has_value()) {break;}
+
+        session.start(title, std::chrono::minutes(*minutes), currentTime());
+        
+        runBlock(session);
+    }
+
+    std::cout << "Total Effective Time of Session: " << session.totalEffectiveTime() << "\n";
 
     return EXIT_SUCCESS;
 }
