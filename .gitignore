@@ -1,3 +1,6 @@
 build/
 .vscode/
 .idea/
+build-web/
+web/truespan.js
+web/truespan.wasm

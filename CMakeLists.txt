@@ -5,6 +5,12 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# Emscripten: bez tohto by program po prvej výnimke skončil.
+if(EMSCRIPTEN)
+  add_compile_options(-fwasm-exceptions)
+  add_link_options(-fwasm-exceptions)
+endif()
+
 add_library(truespan_core
   src/TimeInterval.cpp
   src/Checklist.cpp
@@ -59,3 +65,19 @@ add_test(NAME pauses COMMAND test_pauses)
 
 add_executable(truespan app/main.cpp)
 target_link_libraries(truespan PRIVATE truespan_core)
+
+# Verzia pre prehliadač, výsledok ide do web/truespan.js a web/truespan.wasm.
+if(EMSCRIPTEN)
+  add_executable(truespan_web app/web.cpp)
+  target_link_libraries(truespan_web PRIVATE truespan_core embind)
+  target_link_options(truespan_web PRIVATE
+    -sMODULARIZE
+    -sEXPORT_NAME=createTrueSpan
+    -sENVIRONMENT=web
+    -sALLOW_MEMORY_GROWTH
+  )
+  set_target_properties(truespan_web PROPERTIES
+    OUTPUT_NAME truespan
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/web
+  )
+endif()

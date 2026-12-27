@@ -34,7 +34,8 @@
                 <input id="minutes" type="number" inputmode="numeric" min="1" placeholder="25" required>
 
                 <!-- tlačidlo vo formulári ho automaticky odošle -->
-                <button>Start</button>
+                <button id="start" disabled>Start</button>
+                <p id="total" hidden></p>
             </div>
         </form>
 
@@ -45,14 +46,17 @@
             <h2 id="running-title"></h2>
 
             <div class="card">
+                <p id="time">0:00</p>
                 <p id="running-minutes"></p>
 
                 <!-- type="button" znamená, že nič neodosiela -->
+                <button id="pause" type="button">Pause</button>
                 <button id="finish" type="button">Finish</button>
             </div>
         </section>
 
     </main>
+    <script src="truespan.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
