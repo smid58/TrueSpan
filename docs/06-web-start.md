@@ -46,6 +46,21 @@ Do `<main>` daj dve časti. Naraz bude vidieť vždy len jedna.
 
 Ku každému poľu patrí popis `<label for="...">`. Obe polia sú povinné, na to má HTML atribút `required`.
 
+Začiatok formulára, pole na minúty doplň podobne:
+
+```html
+<form id="start-form">
+    <h1>What do I want to work on?</h1>
+
+    <label for="title">Task</label>
+    <input id="title" type="text" required>
+
+    <!-- sem pridaj minúty: type="number", min="1" -->
+
+    <button>Start</button>
+</form>
+```
+
 **Bežiaci blok** `<section id="running" hidden>`:
 - nadpis `<h2 id="running-title">`, zatiaľ prázdny,
 - odsek `<p id="running-minutes">`, zatiaľ prázdny,
